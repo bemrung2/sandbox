@@ -9,8 +9,8 @@
  *   travel/trips/<id>/<목록>/<id>           가게 · 항공 · 숙소 · 예약 · 링크 · 준비물 · 메모
  *   travel/trips/<id>/attach/<id>          일정 · 숙소 · 예약에 붙인 첨부 (메모 · 링크 · 사진 · 파일)
  */
-import { uid } from "../ui/dom.js";
-import { Store } from "../ui/store.js";
+import { uid } from "../ui/dom.js?v=411d00e5c3";
+import { Store } from "../ui/store.js?v=411d00e5c3";
 
 export var ROOT = "travel/trips";
 /* wx: 지나간 날의 날씨 기록(travel/trips/<id>/wx/wx-<id>-2026-11-24). */

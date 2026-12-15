@@ -8,7 +8,7 @@
  *   RemoteStore  /api/plan, behind a sign-in. The shared one.
  *   LocalStore   this browser only. What you get with no backend.
  */
-import { toast } from "./dom.js";
+import { toast } from "./dom.js?v=411d00e5c3";
 
 var API = "api/plan";
 var LOCAL_KEY = "plan.docs";

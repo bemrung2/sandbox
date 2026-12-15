@@ -9,7 +9,7 @@
 
    편집기 안에서는 브라우저의 execCommand가 만드는 <font size · color>를 그대로 두고(글자를 치는 도중에
    노드를 바꾸면 커서가 달아난다) CSS가 같은 모양으로 그린다. 저장할 때 체가 span으로 바꾼다. */
-import { el, esc, icon, ripple } from "./dom.js";
+import { el, esc, icon, ripple } from "./dom.js?v=411d00e5c3";
 
 /* 색은 토큰이다 — hex는 execCommand에 건네는 표식일 뿐, 화면의 색은 CSS(토큰)가 정한다. */
 export var RICH_COLORS = [

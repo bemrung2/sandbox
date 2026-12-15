@@ -2,7 +2,7 @@
    NOAA · DWD · Météo-France · ECMWF 같은 각국 기상 기관의 모델을 모아 준다.
    예보는 오늘 7일 전부터 16일 앞까지만 있다. 그 밖의 날은 '없음'이다.
    어느 도시의 날씨인지는 칩에 도시 이름으로 적는다. (링크는 없다 — 누른다고 어디로 가지 않는다.) */
-import { trip, stayOn, stayDates, itemsOn, overnight, weatherOf, todayISO } from "./model.js";
+import { trip, stayOn, stayDates, itemsOn, overnight, weatherOf, todayISO } from "./model.js?v=411d00e5c3";
 
 var GEO = "https://geocoding-api.open-meteo.com/v1/search";
 var FC = "https://api.open-meteo.com/v1/forecast";

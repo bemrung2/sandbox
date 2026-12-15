@@ -1,26 +1,26 @@
 /* 여행 계획 — every screen of it. */
-import { el, esc, icon, ripple, tap, toast, toastUndo, toastDone, safeUrl, hostOf, uid } from "../ui/dom.js";
-import { Store } from "../ui/store.js";
-import { themeButton } from "../ui/theme.js";
+import { el, esc, icon, ripple, tap, toast, toastUndo, toastDone, safeUrl, hostOf, uid } from "../ui/dom.js?v=411d00e5c3";
+import { Store } from "../ui/store.js?v=411d00e5c3";
+import { themeButton } from "../ui/theme.js?v=411d00e5c3";
 import {
   sheetShell, openFormSheet, openTextDialog, openConfirmDialog, openAskDialog, askThenDelete,
   savedToast, pickerField, pickGroup, rollEdges, showOverlay, closeOverlay, closeTop, flag
-} from "../ui/sheet.js";
-import { storePhoto, dropPhoto, thumb, fillPhoto } from "../ui/photos.js";
-import { storeFile, dropFile, openFile, fileMeta, FILE_MAX } from "../ui/files.js";
-import { reorder, holdReorder } from "../ui/reorder.js";
-import { swipePager, swipeIn } from "../ui/swipe.js";
-import { richEditor, cleanRich, safeRich, richFromText, richText } from "../ui/rich.js";
-import { accountFooter, brandMark } from "../ui/shell.js";
+} from "../ui/sheet.js?v=411d00e5c3";
+import { storePhoto, dropPhoto, thumb, fillPhoto } from "../ui/photos.js?v=411d00e5c3";
+import { storeFile, dropFile, openFile, fileMeta, FILE_MAX } from "../ui/files.js?v=411d00e5c3";
+import { reorder, holdReorder } from "../ui/reorder.js?v=411d00e5c3";
+import { swipePager, swipeIn } from "../ui/swipe.js?v=411d00e5c3";
+import { richEditor, cleanRich, safeRich, richFromText, richText } from "../ui/rich.js?v=411d00e5c3";
+import { accountFooter, brandMark } from "../ui/shell.js?v=411d00e5c3";
 import {
   Plan, ROOT, CAT, CAT_ORDER, MEALS, MEAL_LABEL, MODES, MODE_LABEL, MODE_EMO, STAY_KIND_LABEL, catBadgeText, isFlight, AMENITIES, PLATFORMS, CLOTH_KINDS, CLOTH_OF, CLOTH_PARTS, clothPart, wearKind, SEED_REVISIONS, MARKS, marksOf, stayOn, stayRowsOn, stayDates, periodText, overnight, spanOf, ordered, seedTrip, seedId, tripToMap,
   mins, hhmm, step5, fmtMD, dowOf, todayISO, dayDiff,
   trip, tripsForList, isPinned, tripDaysOf, tripDays, nightsOf, nightsLabel, tripStatus,
   tripName, tripPlace, spanLabel, emoPrefix, itemsOn, itemsOfCat, shopsOn,
   timedOn, currentPair
-} from "./model.js";
-import { state, go, repaint } from "./nav.js";
-import { peek, weatherOn } from "./weather.js";
+} from "./model.js?v=411d00e5c3";
+import { state, go, repaint } from "./nav.js?v=411d00e5c3";
+import { peek, weatherOn } from "./weather.js?v=411d00e5c3";
 
 /* 고치는 일은 고칠 수 있는 사람만. 창을 열기 전에, 또는 손이 닿는 즉시 묻는다 —
    로그인하지 않았으면 그대로 카카오 로그인 화면으로 보낸다. */

@@ -4,14 +4,14 @@
  *   src/plan/   the plan itself: its data, its screens, where you are in it
  *
  * This file owns the address and hands the screen to src/plan/screens.js. */
-import { Store } from "./ui/store.js";
-import { Theme } from "./ui/theme.js";
-import { Router } from "./ui/router.js";
-import { paintSignIn } from "./ui/shell.js";
-import { toastDone } from "./ui/dom.js";
-import { Plan, currentPair } from "./plan/model.js";
-import { state, wire } from "./plan/nav.js";
-import { renderTrips, renderTrip, leftTrip } from "./plan/screens.js";
+import { Store } from "./ui/store.js?v=411d00e5c3";
+import { Theme } from "./ui/theme.js?v=411d00e5c3";
+import { Router } from "./ui/router.js?v=411d00e5c3";
+import { paintSignIn } from "./ui/shell.js?v=411d00e5c3";
+import { toastDone } from "./ui/dom.js?v=411d00e5c3";
+import { Plan, currentPair } from "./plan/model.js?v=411d00e5c3";
+import { state, wire } from "./plan/nav.js?v=411d00e5c3";
+import { renderTrips, renderTrip, leftTrip } from "./plan/screens.js?v=411d00e5c3";
 
 var view = null;
 var ticking = false;

@@ -1,10 +1,10 @@
 /* The chrome around the plan: the door you come in through, and the row at
    the foot of the list that says who you are. */
-import { el, esc, icon, ripple, toast, toastDone } from "./dom.js";
-import { Store } from "./store.js";
-import { sheetShell, showOverlay } from "./sheet.js";
+import { el, esc, icon, ripple, toast, toastDone } from "./dom.js?v=411d00e5c3";
+import { Store } from "./store.js?v=411d00e5c3";
+import { sheetShell, showOverlay } from "./sheet.js?v=411d00e5c3";
 
-export var BUILD = "2026.12.15 · r119";
+export var BUILD = "2026.12.15 · r120";
 
 /* 이름은 BEMTRIP. 앞은 글자색 그대로, 뒤는 색으로 — src/app.html의 기다리는
    화면에도 같은 글자가 적혀 있다. */

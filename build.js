@@ -42,9 +42,23 @@ function assets(dir, base) {
   return out;
 }
 
+/* 판 표시 — 내보내는 파일들의 내용으로 만든 짧은 해시. 주소마다 ?v=로 붙여, 새 판이 나오면 폰(특히 홈 화면에 올린 앱)이
+   예전 파일을 붙들고 있지 못하게 한다. 내용이 같으면 값도 같다 — 다시 빌드해도 쓸데없이 바뀌지 않는다.
+   모듈 안의 상대 경로 import도 모두 같은 값을 단다 — 한 모듈을 ?v 있는 주소와 없는 주소로 따로 부르면 두 번 실행된다. */
+const crypto = require("crypto");
+const LIST = assets("").sort();
+const hash = crypto.createHash("sha1");
+for (const rel of LIST) hash.update(rel + "\0" + fs.readFileSync(path.join(SRC, rel)));
+hash.update(fs.readFileSync(path.join(SRC, "app.html")));
+const V = hash.digest("hex").slice(0, 10);
+const versioned = (src) => src.replace(/(\bfrom\s*)(["'])(\.\.?\/[^"'?]+\.js)\2/g, "$1$2$3?v=" + V + "$2");
+
 const source = fs.readFileSync(path.join(SRC, "app.html"), "utf8");
 const head = section(source, "head");
 const body = section(source, "body");
+
+/* 페이지가 부르는 우리 파일(app.js · style/ · plan/ …의 .js · .css)에만 판 표시를 단다 — 밖의 주소 · icons/ · vendor/는 그대로 */
+const stamp = (src) => src.replace(/\b(src|href)="((?!https?:|\/\/|vendor\/|icons\/)[^"?]+\.(?:js|css))"/g, '$1="$2?v=' + V + '"');
 
 const html = `<!doctype html>
 <html lang="ko">
@@ -61,10 +75,10 @@ const html = `<!doctype html>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-${head}
+${stamp(head)}
 </head>
 <body>
-${body}
+${stamp(body)}
 </body>
 </html>
 `;
@@ -73,17 +87,27 @@ fs.writeFileSync(OUT, html, "utf8");
 
 /* the modules sit beside index.html, at the same relative paths */
 const copied = [];
-for (const rel of assets("")) {
+for (const rel of LIST) {
   const to = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(to), { recursive: true });
-  fs.copyFileSync(path.join(SRC, rel), to);
+  if (/\.js$/.test(rel)) fs.writeFileSync(to, versioned(fs.readFileSync(path.join(SRC, rel), "utf8")), "utf8");
+  else fs.copyFileSync(path.join(SRC, rel), to);
   copied.push(rel);
 }
+
+/* 판 표시가 빠진 상대 import가 하나라도 남으면 그 모듈은 두 번 돈다 — 빌드를 멈춘다 */
+const loose = [];
+for (const rel of LIST.filter((r) => /\.js$/.test(r))) {
+  const out = fs.readFileSync(path.join(ROOT, rel), "utf8");
+  const m = out.match(/\bfrom\s*["']\.\.?\/[^"']+\.js["']/g);
+  if (m) loose.push(rel + ": " + m.join(", "));
+}
+if (loose.length) { console.error("build failed: unversioned imports\n  " + loose.join("\n  ")); process.exit(1); }
 
 // The one thing this build exists to guarantee.
 if (!/name="viewport"/.test(html)) {
   console.error("build failed: no viewport meta in the output");
   process.exit(1);
 }
-console.log(`built index.html + ${copied.length} module files — viewport meta present`);
+console.log(`built index.html + ${copied.length} module files — viewport meta present · v=${V}`);
 console.log(copied.map((f) => "  " + f).join("\n"));

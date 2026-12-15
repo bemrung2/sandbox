@@ -1,4 +1,4 @@
-import { el, icon, ripple } from "./dom.js";
+import { el, icon, ripple } from "./dom.js?v=411d00e5c3";
 
 export var Theme = {
   /* "lab.theme" is what this was called while the site was a lab; a choice

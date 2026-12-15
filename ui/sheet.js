@@ -1,6 +1,6 @@
 /* Sheets, dialogs and the form controls they are made of. */
-import { el, esc, icon, ripple, safeUrl, toast, toastUndo, toastDone } from "./dom.js";
-import { Store } from "./store.js";
+import { el, esc, icon, ripple, safeUrl, toast, toastUndo, toastDone } from "./dom.js?v=411d00e5c3";
+import { Store } from "./store.js?v=411d00e5c3";
 
 /* 고치는 창은 고칠 수 있는 사람에게만 열린다. 열어놓고 저장할 때 막으면
    적어둔 것이 사라지므로, 열기 전에 묻는다 — 로그인하지 않았다면 그 길로

@@ -1,8 +1,8 @@
 /* Pictures people attach. They are far too big to ride along with the rest,
    so each one is stored on its own and fetched by id. */
-import { el, uid, ripple, toast } from "./dom.js";
-import { Store } from "./store.js";
-import { showOverlay, closeTop } from "./sheet.js";
+import { el, uid, ripple, toast } from "./dom.js?v=411d00e5c3";
+import { Store } from "./store.js?v=411d00e5c3";
+import { showOverlay, closeTop } from "./sheet.js?v=411d00e5c3";
 
 var photoCache = {};
 

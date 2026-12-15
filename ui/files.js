@@ -9,9 +9,9 @@
  * is only fetched the first time someone opens one), a picture is shown as it
  * is, plain text is read out. Anything else can only be saved to the device.
  */
-import { el, esc, icon, ripple, uid } from "./dom.js";
-import { Store } from "./store.js";
-import { showOverlay, closeTop } from "./sheet.js";
+import { el, esc, icon, ripple, uid } from "./dom.js?v=411d00e5c3";
+import { Store } from "./store.js?v=411d00e5c3";
+import { showOverlay, closeTop } from "./sheet.js?v=411d00e5c3";
 
 export var FILE_MAX = 10 * 1024 * 1024;
 var PART = 510000;              /* bytes in one piece — 680,000 letters once encoded, well under one request */

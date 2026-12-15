@@ -4,7 +4,7 @@
    · 옆으로 구르는 줄 · 적는 칸 · 화면 양 끝(폰의 '뒤로' 몸짓 자리) · 창이 떠 있을 때는 손대지 않는다.
    · 가장자리에 넘어갈 곳의 이름이 작은 알약으로 떠오르고, 넘어갈 만큼 밀면 알약이 켜진다.
    · 앞 · 뒤가 없으면 아주 조금만 늘어났다 돌아온다. */
-import { el, esc } from "./dom.js";
+import { el, esc } from "./dom.js?v=411d00e5c3";
 
 var SKIP = ".dayrow, .chiprow, .pickrow, .tabs-roll, .att-photos, .wear-add-row, .perks, .roll, " +
   "input, textarea, select, [contenteditable]";
