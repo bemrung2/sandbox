@@ -377,6 +377,7 @@
     font: inherit; text-align: left; color: inherit; cursor: pointer;
   }
   .theme-main:focus-visible{ outline: 2px solid var(--signal); outline-offset: 2px; }
+  .theme-row.no-wx .theme-main{ padding-right: 14px; }   /* 날씨 칩이 없으면(다녀온 여행) 요약이 오른쪽 끝까지 */
   .theme-body{ flex: 1; min-width: 0; }
   .theme-text{ display: block; font-size: 14.5px; font-weight: 600; word-break: keep-all; }
   .theme-text.blank{ color: var(--ink-faint); font-weight: 400; }

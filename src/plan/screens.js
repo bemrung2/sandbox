@@ -580,8 +580,10 @@ function renderSchedule(root, days){
       '</button>' +
     '</div>'
   );
-  var wxNode = weatherChip(day.date);
-  themeRow.appendChild(wxNode);
+  /* 이미 다녀온 여행(끝나는 날이 오늘보다 앞)에는 날씨를 아예 내지 않는다 — 칩도 없고, 예보를 부르지도 · 기록하지도 않는다 */
+  var t = trip();
+  if (t && tripStatus(t).kind === "past") themeRow.classList.add("no-wx");
+  else themeRow.appendChild(weatherChip(day.date));
   ripple(themeRow.firstChild, function(){
     openTextDialog({ title:"이 날의 요약", value: day.theme, placeholder:"예: 로마 시내",
       extra: tripDays().length > 1 ? { label: "다른 날과 일정 바꾸기", icon: icon("swap"), run: function(){ openSwapDays(day); } } : null },
